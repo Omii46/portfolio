@@ -1,0 +1,156 @@
+.timeline {
+  --label: 290px;
+  --space: 32px;
+  --sweep: 2.6s;
+  position: relative;
+  margin-top: clamp(36px, 4vw, 56px);
+}
+
+.years {
+  position: relative;
+  height: 40px;
+  margin-left: calc(var(--label) + var(--space));
+  color: #c9c6d2;
+  font-size: 0.9em;
+}
+
+.years span {
+  position: absolute;
+  padding-left: 10px;
+  border-left: 2px solid #55525f;
+}
+
+.years .now {
+  right: 14px;
+  padding: 0;
+  border: 0;
+  color: #ff8a70;
+  font-weight: 600;
+}
+
+.job {
+  display: grid;
+  grid-template-columns: var(--label) 1fr;
+  gap: var(--space);
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+  color: #d5d2dc;
+  line-height: 1.45;
+}
+
+.job h3 {
+  margin-bottom: 6px;
+  color: #fff;
+  font-size: 1.2em;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.dates {
+  margin-top: 4px;
+  color: #a19dad;
+  font-size: 0.9em;
+}
+
+.track {
+  position: relative;
+  height: 48px;
+}
+
+.track span {
+  position: absolute;
+  inset: 0 auto 0 calc(var(--start) * 100%);
+  width: calc(var(--length) * 100%);
+  border-radius: 10px;
+  background: var(--color);
+  clip-path: inset(0 100% 0 0);
+}
+
+.timeline[data-entered] .track span {
+  animation: draw calc(var(--length) * var(--sweep)) calc(var(--start) * var(--sweep) + 0.2s) linear forwards;
+}
+
+[data-motion='off'] .track span {
+  clip-path: none;
+}
+
+@media (scripting: none) {
+  .track span {
+    clip-path: none;
+  }
+}
+
+.work,
+.current {
+  margin-top: 14px;
+}
+
+.work {
+  margin-left: calc(var(--start) * 100%);
+}
+
+.current {
+  padding-right: 14px;
+  text-align: right;
+}
+
+.playhead {
+  position: absolute;
+  inset: 0 0 0 calc(var(--label) + var(--space));
+  border-right: 4px solid var(--coral);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.timeline[data-entered] .playhead {
+  visibility: visible;
+  animation: sweep var(--sweep) 0.2s linear backwards;
+}
+
+[data-motion='off'] .timeline .playhead {
+  visibility: hidden;
+}
+
+@keyframes draw {
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes sweep {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@media (max-width: 960px) {
+  .timeline {
+    --label: 210px;
+    --space: 24px;
+  }
+}
+
+@media (max-width: 760px) {
+  .years,
+  .playhead {
+    display: none;
+  }
+
+  .job {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .track {
+    height: 36px;
+    border-radius: 10px;
+    background: #24222c;
+  }
+
+  .work,
+  .current {
+    margin: 12px 0 0;
+    padding: 0;
+    text-align: left;
+  }
+}

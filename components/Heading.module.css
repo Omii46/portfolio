@@ -1,0 +1,23 @@
+.heading {
+  font-size: clamp(34px, 5vw, 68px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+}
+
+.accent {
+  display: inline-block;
+  font-weight: 900;
+  transform-origin: 0 50%;
+}
+
+.heading[data-visible] .accent {
+  animation: stretch 0.9s 0.12s cubic-bezier(0.2, 1.6, 0.4, 1) backwards;
+}
+
+@keyframes stretch {
+  from {
+    transform: scaleX(0.35);
+  }
+}

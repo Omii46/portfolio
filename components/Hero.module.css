@@ -1,0 +1,172 @@
+.hero {
+  position: relative;
+  max-width: 1700px;
+  margin: 0 auto;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 14px 2cqw 0;
+}
+
+.nav a {
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav a:hover {
+  background: var(--ink);
+  color: var(--yellow);
+}
+
+.stage {
+  position: relative;
+  height: 55cqw;
+}
+
+.name {
+  position: absolute;
+  inset: 2.6cqw 2cqw auto;
+  display: flex;
+  justify-content: space-between;
+  font-size: 33cqw;
+  transform: scaleY(1.22);
+  transform-origin: 50% 0;
+}
+
+.left {
+  animation: from-center-left 0.7s 0.15s var(--spring) backwards;
+}
+
+.right {
+  animation: from-center-right 0.7s 0.15s var(--spring) backwards;
+}
+
+.portrait {
+  position: absolute;
+  left: 27.4cqw;
+  bottom: 0;
+  width: 38.6cqw;
+  height: auto;
+  animation: rise 0.7s 0.1s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+
+.canvas {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.stage[data-live] .portrait {
+  visibility: hidden;
+}
+
+.stage[data-live] .canvas {
+  visibility: visible;
+}
+
+.details {
+  position: absolute;
+  inset: auto 3.5cqw 3.4cqw;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  pointer-events: none;
+}
+
+.details p {
+  max-width: 23cqw;
+  line-height: 1.45;
+}
+
+.details strong {
+  display: block;
+  margin-bottom: 10px;
+  font-size: clamp(20px, 2.9cqw, 46px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.details .edition {
+  text-align: right;
+}
+
+.edition strong {
+  margin: 0;
+}
+
+.details .year {
+  font-weight: 300;
+}
+
+@keyframes from-center-left {
+  from {
+    transform: translateX(11cqw);
+  }
+}
+
+@keyframes from-center-right {
+  from {
+    transform: translateX(-11cqw);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(102%);
+  }
+}
+
+@media (max-width: 640px) {
+  .nav {
+    justify-content: space-between;
+    padding: 12px 10px 0;
+  }
+
+  .nav a {
+    padding: 10px;
+  }
+
+  .stage {
+    height: 86cqw;
+  }
+
+  .name {
+    inset: 6cqw 2.5cqw auto;
+    font-size: 28.6cqw;
+    transform: scaleY(1.9);
+  }
+
+  .portrait {
+    left: 20.5cqw;
+    width: 56cqw;
+  }
+
+  .details {
+    position: static;
+    align-items: flex-start;
+    padding: 24px 20px 32px;
+  }
+
+  .details p {
+    max-width: 58cqw;
+  }
+
+  .details strong {
+    margin-bottom: 6px;
+  }
+
+  .edition strong {
+    margin: 0;
+  }
+}
